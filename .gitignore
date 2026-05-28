@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Local tooling / preview config
+.claude/
+
+# Python
+__pycache__/
+*.pyc

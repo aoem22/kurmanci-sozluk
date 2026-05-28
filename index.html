@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelal · Kurmancî Sözlük</title>
+  <meta name="description" content="Kürtçe (Kurmancî) – Türkçe – İngilizce öğrenme uygulaması" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
+</head>
+<body>
+  <!-- Loading splash -->
+  <div id="splash" class="splash">
+    <div class="splash-sun" aria-hidden="true"></div>
+    <p class="splash-text">Sözlük yükleniyor…</p>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="brand" href="#" data-go="home">
+      <span class="brand-sun" aria-hidden="true"></span>
+      <span class="brand-name">Zelal</span>
+      <span class="brand-sub">Kurmancî · Türkçe · English</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <button class="nav-btn is-active" data-go="home"><span class="nav-ic">🏠</span><span>Ana Sayfa</span></button>
+      <button class="nav-btn" data-go="dictionary"><span class="nav-ic">📖</span><span>Sözlük</span></button>
+      <button class="nav-btn" data-go="flashcards"><span class="nav-ic">🃏</span><span>Kartlar</span></button>
+      <button class="nav-btn" data-go="quiz"><span class="nav-ic">🎯</span><span>Test</span></button>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" title="Tema değiştir" aria-label="Tema değiştir">
+      <span class="theme-ic">🌙</span>
+    </button>
+  </header>
+
+  <main class="main">
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view is-active">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="hero-kicker">Bi xêr hatî 👋</p>
+          <h1 class="hero-title">Roj baş!<br /><span class="grad">Bugün ne öğreniyoruz?</span></h1>
+          <p class="hero-lead"><strong id="totalWords">0</strong> kelime ve örnek cümle ile Kürtçe (Kurmancî) öğren.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="flashcards">🃏 Kartlarla çalış</button>
+            <button class="btn btn-ghost" data-go="quiz">🎯 Teste başla</button>
+          </div>
+        </div>
+        <div class="streak-ring" id="streakRing" title="Günlük seri">
+          <div class="streak-num"><span id="streakCount">0</span><small>gün seri 🔥</small></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-ic">⭐</div><div class="stat-val" id="statXP">0</div><div class="stat-lbl">XP Puanı</div></div>
+        <div class="stat-card"><div class="stat-ic">🏆</div><div class="stat-val" id="statLevel">1</div><div class="stat-lbl">Seviye</div></div>
+        <div class="stat-card"><div class="stat-ic">✅</div><div class="stat-val" id="statMastered">0</div><div class="stat-lbl">Öğrenilen kelime</div></div>
+        <div class="stat-card"><div class="stat-ic">🎯</div><div class="stat-val" id="statAccuracy">—</div><div class="stat-lbl">Test başarısı</div></div>
+      </div>
+
+      <div class="wotd">
+        <div class="wotd-head"><span class="wotd-badge">Günün kelimesi</span></div>
+        <div id="wotdCard"></div>
+      </div>
+    </section>
+
+    <!-- ============ DICTIONARY ============ -->
+    <section id="view-dictionary" class="view">
+      <div class="dict-toolbar">
+        <div class="search-wrap">
+          <span class="search-ic">🔍</span>
+          <input id="search" class="search" type="search" placeholder="Ara: kelime, anlam ya da İngilizce…" autocomplete="off" />
+          <button id="searchClear" class="search-clear" aria-label="Temizle" hidden>✕</button>
+        </div>
+        <div class="result-count" id="resultCount"></div>
+      </div>
+      <div class="alpha" id="alpha"></div>
+      <div id="dictList" class="dict-list"></div>
+      <div class="load-more-wrap"><button id="loadMore" class="btn btn-ghost" hidden>Daha fazla göster</button></div>
+    </section>
+
+    <!-- ============ FLASHCARDS ============ -->
+    <section id="view-flashcards" class="view">
+      <div class="fc-toolbar">
+        <label class="field">
+          <span>Yön</span>
+          <select id="fcDir" class="select">
+            <option value="ku-tr">Kurmancî → Türkçe</option>
+            <option value="tr-ku">Türkçe → Kurmancî</option>
+            <option value="ku-en">Kurmancî → English</option>
+            <option value="en-ku">English → Kurmancî</option>
+            <option value="tr-en">Türkçe → English</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Deste</span>
+          <select id="fcDeck" class="select">
+            <option value="all">Tüm kelimeler</option>
+            <option value="unmastered">Henüz öğrenmediklerim</option>
+            <option value="favorites">★ Favoriler</option>
+          </select>
+        </label>
+        <button id="fcShuffle" class="btn btn-ghost">🔀 Karıştır</button>
+      </div>
+
+      <div class="fc-progress"><div id="fcBar" class="fc-bar"></div></div>
+      <div class="fc-meta"><span id="fcCounter">0 / 0</span><span id="fcHint">Çevirmek için karta tıkla ya da boşluk tuşuna bas</span></div>
+
+      <div class="fc-stage">
+        <div id="flashcard" class="flashcard" tabindex="0">
+          <div class="fc-face fc-front">
+            <span class="fc-lang" id="fcFrontLang"></span>
+            <div class="fc-word" id="fcFront"></div>
+            <span class="fc-tap">çevir ↻</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-lang" id="fcBackLang"></span>
+            <div class="fc-word" id="fcBack"></div>
+            <div class="fc-extra" id="fcExtra"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button id="fcDontKnow" class="btn btn-bad">✗ Bilmiyorum</button>
+        <button id="fcSpeak" class="btn btn-ghost" title="Seslendir">🔊</button>
+        <button id="fcKnow" class="btn btn-good">✓ Biliyorum</button>
+      </div>
+      <div id="fcDone" class="fc-done" hidden></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="view-quiz" class="view">
+      <div id="quizSetup" class="quiz-setup">
+        <h2 class="section-title">🎯 Teste hazır mısın?</h2>
+        <div class="quiz-fields">
+          <label class="field">
+            <span>Yön</span>
+            <select id="qzDir" class="select">
+              <option value="ku-tr">Kurmancî → Türkçe</option>
+              <option value="tr-ku">Türkçe → Kurmancî</option>
+              <option value="ku-en">Kurmancî → English</option>
+              <option value="en-ku">English → Kurmancî</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Soru sayısı</span>
+            <select id="qzLen" class="select">
+              <option value="10">10 soru</option>
+              <option value="20">20 soru</option>
+              <option value="30">30 soru</option>
+            </select>
+          </label>
+        </div>
+        <button id="qzStart" class="btn btn-primary btn-lg">Başla 🚀</button>
+      </div>
+
+      <div id="quizPlay" class="quiz-play" hidden>
+        <div class="quiz-hud">
+          <span class="quiz-progress" id="qzProgress">1 / 10</span>
+          <span class="quiz-score">⭐ <span id="qzScore">0</span></span>
+          <span class="quiz-streak" id="qzStreak">🔥 0</span>
+        </div>
+        <div class="quiz-progress-bar"><div id="qzBar" class="quiz-progress-fill"></div></div>
+        <div class="quiz-prompt">
+          <span class="quiz-prompt-lang" id="qzPromptLang"></span>
+          <div class="quiz-prompt-word" id="qzPrompt"></div>
+        </div>
+        <div id="qzOptions" class="quiz-options"></div>
+        <div id="qzFeedback" class="quiz-feedback"></div>
+        <button id="qzNext" class="btn btn-primary" hidden>Sonraki →</button>
+      </div>
+
+      <div id="quizResult" class="quiz-result" hidden></div>
+    </section>
+  </main>
+
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <!-- Data first (defines window.DICTIONARY), then app logic. -->
+  <script defer src="data/words.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
